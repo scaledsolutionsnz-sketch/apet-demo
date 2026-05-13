@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Feedback — APET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0d0f14;
+      --primary-mid: #161b25;
+      --surface: #1c2333;
+      --accent: #e85d04;
+      --accent-light: #ff7c2a;
+      --accent-glow: rgba(232,93,4,0.18);
+      --text: #f0f0ee;
+      --text-muted: #9da8b8;
+      --border: rgba(255,255,255,0.07);
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--primary);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      width: 100%;
+      background: rgba(13,15,20,0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-back {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+    .feedback-container {
+      max-width: 560px;
+      width: 100%;
+    }
+    .feedback-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .feedback-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-glow);
+      border: 1px solid rgba(232,93,4,0.3);
+      color: var(--accent-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+      margin-bottom: 1.25rem;
+    }
+    .feedback-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .feedback-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* FORM CARD */
+    .feedback-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,93,4,0.12);
+    }
+    .form-group select option { background: var(--primary); }
+    .form-group textarea { resize: vertical; min-height: 140px; }
+    .rating-display {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+    .rating-stars { font-size: 1.2rem; color: #f59e0b; }
+    .rating-label { font-size: 0.9rem; color: var(--text-muted); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,93,4,0.35);
+    }
+
+    /* SUCCESS */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .success-state.show { display: block; }
+    .success-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .success-state h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .success-state p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-home:hover {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    footer {
+      padding: 1.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    footer p { font-size: 0.82rem; color: var(--text-muted); }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">APE<span>T</span></a>
+      <a href="review.html" class="nav-back">← Change rating</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="feedback-container">
+
+      <!-- FORM STATE -->
+      <div id="formState">
+        <div class="feedback-header">
+          <div class="feedback-badge">Private Feedback</div>
+          <h1>We'd Love to<br />Hear More</h1>
+          <p>Your feedback goes directly to our team — not publicly. We use it to improve our service and make things right.</p>
+        </div>
+
+        <div class="feedback-card">
+          <form action="https://api.staticforms.xyz/submit" method="post" id="feedbackForm">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+            <input type="hidden" name="redirectTo" value="https://apet-demo.vercel.app/private.html?sent=true" />
+
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" name="name" placeholder="First and last name" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label>Your Rating</label>
+              <div class="rating-display">
+                <span class="rating-stars" id="ratingStars">★</span>
+                <span class="rating-label" id="ratingLabel">1 star</span>
+              </div>
+              <input type="hidden" name="rating" id="ratingInput" value="1" />
+            </div>
+            <div class="form-group">
+              <label>What Could We Improve?</label>
+              <textarea name="feedback" placeholder="Tell us what happened and how we can do better. All feedback is appreciated and taken seriously." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Submit Feedback →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="feedback-card success-state" id="successState">
+        <span class="success-icon">🙏</span>
+        <h2>Thank You for Your Feedback</h2>
+        <p>We've received your message and really appreciate you taking the time to let us know. Our team will review your feedback and use it to improve our service.</p>
+        <a href="index.html" class="btn-home">← Back to APET</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 APET · Allanton · Built by <a href="https://scaleds.co.nz" target="_blank">Scaled Solutions</a></p>
+  </footer>
+
+  <script>
+    // Pre-fill rating from URL param
+    const params = new URLSearchParams(window.location.search);
+    const rating = parseInt(params.get('rating')) || 1;
+    const stars = ['', '★', '★★', '★★★', '★★★★', '★★★★★'];
+    const labels = ['', '1 star', '2 stars', '3 stars', '4 stars', '5 stars'];
+
+    document.getElementById('ratingStars').textContent = stars[Math.min(rating, 5)];
+    document.getElementById('ratingLabel').textContent = labels[Math.min(rating, 5)];
+    document.getElementById('ratingInput').value = rating;
+
+    // Show success state
+    if (params.get('sent') === 'true') {
+      document.getElementById('formState').style.display = 'none';
+      document.getElementById('successState').classList.add('show');
+    }
+  </script>
+</body>
+</html>
